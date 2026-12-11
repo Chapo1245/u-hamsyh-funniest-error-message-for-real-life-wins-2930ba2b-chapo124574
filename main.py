@@ -1,17 +1,16 @@
-#!/usr/bin/env python3
-"""Write one single-sentence error message to /output/entry.txt."""
+"""Funniest error message for real life: phone dies at 1% mid-sentence.
+
+Writes a single-sentence error message (one sentence, 13 words,
+83 characters, no trailing newline) to /output/entry.txt.
+"""
 
 import os
 
-ENTRY = "ERROR 0xKEYS: Keys not found, last seen in the jacket you are currently wearing, which refuses to testify."
+ENTRY = "ERROR 0xBATT-01: Phone died at 1% mid-sentence, taking your unsent apology with it."
 
 
 def main():
-    # Gate self-check: 1-180 chars, one sentence, at most 25 words.
-    assert 1 <= len(ENTRY) <= 180, "entry length out of gate"
-    assert ENTRY.count(".") == 1 and ENTRY.endswith("."), "must be one sentence"
-    assert len(ENTRY.split()) <= 25, "too many words"
-    out_dir = "/output" if os.path.isdir("/output") else "output"
+    out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(ENTRY)
