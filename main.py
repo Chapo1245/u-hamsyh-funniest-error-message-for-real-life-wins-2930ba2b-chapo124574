@@ -1,19 +1,23 @@
-"""Funniest error message for real life: phone dies at 1% mid-sentence.
+"""Entry for the make.fun bounty: Funniest Error Message for Real Life Wins.
 
-Writes a single-sentence error message (one sentence, 13 words,
-83 characters, no trailing newline) to /output/entry.txt.
+Writes one single-sentence error message (at most 25 words, at most 180
+characters) about an everyday human problem, with a realistic deadpan
+error code, to /output/entry.txt.
 """
 
 import os
 
-ENTRY = "ERROR 0xBATT-01: Phone died at 1% mid-sentence, taking your unsent apology with it."
+ENTRY = (
+    "ERR_PRINTER_503: Printer stayed offline until you left the room, "
+    "then printed yesterday's document twice."
+)
 
 
-def main():
-    out_dir = os.environ.get("OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+def main() -> None:
+    assert len(ENTRY) <= 180 and len(ENTRY.split()) <= 25
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
+        fh.write(ENTRY)
 
 
 if __name__ == "__main__":
